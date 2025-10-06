@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy 10 Months 💕</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1: #ff9a9e;
+    --bg2: #fad0c4;
+    --accent: #ff5e7e;
+    --card: rgba(255,255,255,0.95);
+    --glass: rgba(255,255,255,0.12);
+    --text-dark: #2d1b20;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(circle at 10% 10%, #fff1f3 0%, transparent 10%),
+                linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:var(--text-dark);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+ 
+  .wrap{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:3rem;
+    box-sizing:border-box;
+    position:relative;
+    overflow:hidden;
+  }
+
+ 
+  .card{
+    width:100%;
+    max-width:980px;
+    border-radius:20px;
+    padding:36px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.9));
+    box-shadow: 0 18px 50px rgba(0,0,0,0.12);
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:24px;
+    align-items:center;
+  }
+
+  /* Left content */
+  .left{
+    padding:8px 12px;
+  }
+
+  .small{
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-weight:700;
+    color:#7b3a47;
+    font-size:12px;
+  }
+
+  h1{
+    margin:8px 0 6px 0;
+    font-size:48px;
+    line-height:1;
+    font-weight:900;
+    font-family: 'Dancing Script', cursive;
+    color:#7b2640;
+    text-shadow: 0 6px 18px rgba(123,38,64,0.08);
+  }
+
+  p.lead{
+    margin:12px 0 20px 0;
+    color:#5b3b3f;
+    font-size:18px;
+  }
+
+  .cta{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  button.btn{
+    appearance:none;
+    border:0;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transform:translateZ(0);
+    transition:all .22s ease;
+  }
+
+  .open-btn{
+    background: linear-gradient(90deg,#ff7a96,#ff5e7e);
+    color:white;
+    font-size:16px;
+  }
+  .open-btn:hover{ transform:translateY(-4px) scale(1.01); box-shadow:0 18px 30px rgba(255,94,126,0.18); }
+
+  .share-btn{
+    background:transparent;
+    border:1px solid rgba(123,38,64,0.12);
+    color:#7b2640;
+  }
+  .share-btn:hover{ transform:translateY(-3px); }
+
+  .note{
+    margin-top:12px;
+    font-size:13px;
+    color:#6a4750;
+    opacity:.95;
+  }
+
+  
+  .right{
+    background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.55));
+    border-radius:14px;
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:center;
+  }
+
+  .photo-frame{
+    width:100%;
+    height:300px;
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(90deg,#ffe7ec,#fff6f7);
+  }
+
+  .photo-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transform:scale(1);
+    transition:transform .6s ease;
+  }
+
+  .photo-frame:hover img{ transform:scale(1.05); }
+
+  .caption{
+    font-size:14px;
+    color:#7b2640;
+    font-weight:600;
+  }
+
+  
+  .heart{
+    position:absolute;
+    width:18px;
+    height:18px;
+    transform:rotate(-45deg);
+    left:50%;
+    top:50%;
+    background:linear-gradient(180deg,#ff7a96,#ff5e7e);
+    border-radius:3px;
+    opacity:.9;
+    animation: floatUp linear infinite;
+    z-index:1;
+    box-shadow: 0 4px 12px rgba(123,38,64,0.12);
+  }
+  .heart:before, .heart:after{
+    content:"";
+    position:absolute;
+    width:18px; height:18px;
+    background:inherit;
+    border-radius:50%;
+  }
+  .heart:before{ top:-9px; left:0; }
+  .heart:after{ left:9px; top:0; }
+
+  @keyframes floatUp{
+    0%{ transform: translateY(0) rotate(-45deg) scale(0.8); opacity:0; }
+    8%{ opacity:1; }
+    100%{ transform: translateY(-800px) rotate(-45deg) scale(1); opacity:0; }
+  }
+
+  
+  .overlay{
+    position:fixed;
+    inset:0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    padding:28px;
+    visibility:hidden;
+    opacity:0;
+    transition:all .28s ease;
+  }
+
+  .overlay.show{ visibility:visible; opacity:1; }
+
+  .surprise{
+    width:100%;
+    max-width:900px;
+    border-radius:18px;
+    padding:28px;
+    background:var(--card);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.28);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .surprise .title{
+    font-family: 'Dancing Script', cursive;
+    font-size:44px;
+    color:#7b2640;
+    margin:0 0 6px 0;
+  }
+
+  .surprise .text{
+    margin:8px 0 18px 0;
+    font-size:18px;
+    color:#5b3b3f;
+    line-height:1.4;
+  }
+
+  .surprise .gallery{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+    flex-wrap:wrap;
+  }
+  .surprise .gallery img{
+    width:calc(40% - 6px);
+    border-radius:10px;
+    height:160px;
+    object-fit:cover;
+    display:block;
+    
+  }
+
+  .close-btn{
+    position:absolute;
+    right:16px;
+    top:12px;
+    background:transparent;
+    border:0;
+    font-size:20px;
+    cursor:pointer;
+    color:#7b2640;
+    opacity:.8;
+  }
+
+ 
+  .footer{
+    margin-top:16px;
+    text-align:center;
+    font-size:13px;
+    color:#5b3b3f;
+  }
+
+
+  @media (max-width:920px){
+    .card{ grid-template-columns:1fr; padding:20px; gap:16px; }
+    .right{ order:-1; }
+    .photo-frame{ height:240px; }
+    h1{ font-size:40px; }
+  }
+  #bg-video {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.25; /* soft fade look */
+  pointer-events: none; /* prevents blocking clicks */
+}
+
+</style>
+</head>
+<body>
+
+<div class="wrap" role="main" aria-labelledby="main-title">
+
+ 
+  <div id="hearts-container" aria-hidden="true"></div>
+
+  <div class="card" role="article" aria-label="10 months surprise card">
+    <div class="left">
+      <div class="small">For my love</div>
+      <h1 id="main-title">Happy 10 Months 💕</h1>
+      <p class="lead">Ten months of laughs, long talks, and quiet moments. This little surprise is just for you — open it when you're ready. ❤️</p>
+
+      <div class="cta">
+        <button class="btn open-btn" id="openSurprise">Open Surprise</button>
+        <button class="btn share-btn" id="playMusic">Play/Stop music</button>
+      </div>
+      <div class="note">
+        I love so much my love Hanna 
+      </div>
+
+      
+    </div>
+
+    <div class="right" aria-hidden="false">
+      <div class="photo-frame" aria-hidden="false">
+        
+        <img id="sidePhoto" src="images/IMG20250709155907_124520_1 - Copy.jpg">
+      </div>
+      <div class="caption">10 months of us — and many more to come ✨</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="surprise" role="document">
+    <button class="close-btn" id="closeOverlay" aria-label="Close surprise">✕</button>
+    <h2 class="title">To my dearest</h2>
+    <div class="text" id="letterText">
+      Happy 10 months, my love. Every day with you is a little adventure — you make my heart lighter and my smiles wider.
+      I love you more than words on a page, and I wanted to make something small and bright to celebrate us.
+      <br><br>
+      — Forever yours 💖
+    </div>
+
+    <div class="gallery" id="gallery">
+      <!-- Replace these with your photos (local paths or hosted URLs) -->
+      <img src="images/IMG_20250731_231413_1 - Copy.jpg" alt="Photo 1">
+      <img src="images/IMG20250816140152_123641_1 - Copy.jpg" alt="Photo 2">
+      <img src="images/Messenger_creation_801DEA7B-3885-4DB5-B75C-ECC8A72B6B29_1751783647626.jpeg" alt="Photo 3">
+      <img src="images/IMG_20250731_231413_1 - Copy.jpg" alt="Photo 4">
+    </div>
+
+    <div class="footer">Click anywhere outside or ✕ to close • Happy 10 months ❤️</div>
+  </div>
+</div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas" style="position:fixed; inset:0; pointer-events:none; z-index:40;"></canvas>
+
+<!-- Optional background audio (replace with your song file or URL) -->
+<video id="bg-video" preload="auto" loop style="display:none;">
+  <source src="videos/559187545_24703900892606606_6567892396360773149_n.mp4" type="video/mp4">
+</video>
+
+<script>
+/* =========================
+   Floating hearts generator
+   ========================= */
+(function(){ const container = document.getElementById('hearts-container');
+const colors = ['#ff7a96','#ff889e','#ffabd1','#ffd1d6'];
+for(let i=0;i<16;i++){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  const size = 10 + Math.random()*26;
+  h.style.width = h.style.height = size+'px';
+  h.style.left = Math.random()*100 + '%';
+  h.style.top = 80 + Math.random()*20 + '%';
+  h.style.opacity = 0.8*Math.random()+0.2;
+  h.style.background = `linear-gradient(180deg, ${colors[Math.floor(Math.random()*colors.length)]}, ${colors[Math.floor(Math.random()*colors.length)]})`;
+  h.style.animationDuration = 6 + Math.random()*8 + 's';
+  h.style.transform = 'rotate(-45deg)';
+  container.appendChild(h);
+}
+})();
+
+/* =========================
+   Surprise overlay behavior
+   ========================= */
+const openBtn = document.getElementById('openSurprise');
+const overlay = document.getElementById('overlay');
+const closeBtn = document.getElementById('closeOverlay');
+
+openBtn.addEventListener('click', () => {
+  overlay.classList.add('show');
+  overlay.setAttribute('aria-hidden','false');
+  // launch confetti burst
+  confettiBurst(160);
+  // optionally play music
+  const audio = document.getElementById('bg-audio');
+  // try to autoplay (may be blocked by browsers without user gesture)
+  audio.play().catch(()=>{/* ignore autoplay block */});
+});
+
+closeBtn.addEventListener('click', hideOverlay);
+overlay.addEventListener('click', (e) => {
+  if(e.target === overlay) hideOverlay();
+});
+function hideOverlay(){
+  overlay.classList.remove('show');
+  overlay.setAttribute('aria-hidden','true');
+}
+
+/* =========================
+   Play / Pause video button
+   ========================= */
+const playBtn = document.getElementById('playMusic');
+const video = document.getElementById('bg-video');
+
+playBtn.addEventListener('click', () => {
+  if (video.paused) {
+    video.play();
+    playBtn.textContent = 'Stop Video';
+  } else {
+    video.pause();
+    video.currentTime = 0;
+    playBtn.textContent = 'Play Video';
+  }
+});
+
+
+/* =========================
+   Confetti (simple canvas)
+   ========================= */
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth;
+let H = canvas.height = innerHeight;
+addEventListener('resize', ()=>{ W=canvas.width=innerWidth; H=canvas.height=innerHeight; });
+
+function random(min,max){ return Math.random()*(max-min)+min; }
+
+let confettiPieces = [];
+function spawnConfetti(n){
+  for(let i=0;i<n;i++){
+    confettiPieces.push({
+      x: random(0,W),
+      y: random(-50, H/2),
+      w: random(6,12),
+      h: random(8,16),
+      vx: random(-1.5,1.5),
+      vy: random(1,4),
+      rot: random(0,Math.PI*2),
+      vr: random(-0.1,0.1),
+      color: ['#ff7a96','#ffd1d6','#ff9aa8','#ffcfdf'][Math.floor(Math.random()*4)]
+    });
+  }
+}
+
+function confettiBurst(n){
+  spawnConfetti(n);
+  // auto-fade after a short while
+  setTimeout(()=>{ confettiPieces = []; }, 7000);
+}
+
+function updateConfetti(){
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<confettiPieces.length;i++){
+    const p = confettiPieces[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rot += p.vr;
+    p.vy += 0.03; // gravity
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+    ctx.restore();
+
+    // remove out of bounds
+    if(p.y > H + 60) { confettiPieces.splice(i,1); i--; }
+  }
+  requestAnimationFrame(updateConfetti);
+}
+updateConfetti();
+
+/* =========================
+   Simple photo swap for right panel (click to cycle)
+   ========================= */
+const photos = [
+  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3f3c1d3d8f3b6b1cab1e8f4f0d8bde19",
+  "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1c9c2d5f5b1e7f11c4d1b8e9a4f6c3d8",
+  "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4a7f3be7e7c9a6f0b0a8d2ffbb3e6fae"
+];
+let idx = 0;
+const sidePhoto = document.getElementById('sidePhoto');
+sidePhoto.addEventListener('click', () => {
+  idx = (idx + 1) % photos.length;
+  sidePhoto.src = photos[idx];
+});
+
+/* =========================
+   Helpful: allow keyboard close (Esc)
+   ========================= */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') hideOverlay();
+});
+
+/* =========================
+   Optional: replace gallery images if user sets query params
+   e.g. ?p1=url1&p2=url2
+   (Convenience: you can create a link with your hosted images)
+   ========================= */
+(function replaceGalleryFromQuery(){
+  try{
+    const params = new URLSearchParams(location.search);
+    const imgs = document.querySelectorAll('#gallery img');
+    imgs.forEach((img,i)=>{
+      const q = params.get('p'+(i+1));
+      if(q) img.src = decodeURIComponent(q);
+    });
+  }catch(e){/* ignore */}
+})();
+</script>
+
+</body>
+</html>
